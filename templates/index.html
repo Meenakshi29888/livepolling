@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Poll Application (Socket.IO Client)</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Socket.IO client library -->
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl mx-auto">
+        <!-- Admin Panel -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg mb-6 overflow-hidden">
+            <details>
+                <summary class="p-4 cursor-pointer font-semibold text-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+                    Create a New Poll
+                </summary>
+                <div id="admin-panel" class="p-4 border-t border-gray-200 dark:border-gray-700">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="poll-question" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Poll Question</label>
+                            <input type="text" id="poll-question" class="mt-1 block w-full bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2" placeholder="e.g., What is your favorite technology?">
+                        </div>
+                        <div id="options-container" class="space-y-2">
+                            <!-- Option inputs will be added here dynamically -->
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="add-option-btn" class="text-sm font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">+ Add Option</button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button id="broadcast-poll-btn" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                            Broadcast New Poll
+                        </button>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Main Poll Display -->
+        <div id="poll-container" class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg relative">
+            <!-- Connection Status Indicator -->
+            <div id="status-indicator" class="absolute top-4 right-4 w-4 h-4 rounded-full bg-yellow-400" title="Connecting..."></div>
+            
+            <h1 id="poll-question-display" class="text-2xl font-bold mb-6 text-center">Loading poll...</h1>
+            <div id="poll-options-container" class="space-y-3">
+                <!-- Poll options/results will be dynamically inserted here -->
+            </div>
+            <p id="total-votes" class="text-center mt-6 text-sm text-gray-500 dark:text-gray-400"></p>
+        </div>
+    </div>
+
+    <!-- Include your script.js after Socket.IO -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

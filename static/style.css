@@ -1,0 +1,15 @@
+
+        /* Custom styles for a modern look */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .transition-all {
+            transition: all 0.3s ease-in-out;
+        }
+        .bar-animation {
+            transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .option-glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+        }
